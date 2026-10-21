@@ -1,0 +1,37 @@
+[
+  {
+    "capability": "frontend design",
+    "source": "client/src/pages/Home.tsx",
+    "outcome": "Preserve all nine supplied screens",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "sample records",
+    "source": "Home.tsx initialFiles and initialEvents",
+    "outcome": "Preserve frontend-only samples",
+    "status": "verified",
+    "next_action": "None"
+  },
+  {
+    "capability": "backend connections",
+    "source": "Home.tsx",
+    "outcome": "Not connected in supplied frontend; frontend-only scope",
+    "status": "pending",
+    "next_action": "Provide reachable FastAPI service for future live monitoring"
+  },
+  {
+    "capability": "archive template services",
+    "source": "unused server and other pages",
+    "outcome": "Out of scope; no active Visual FIM call sites",
+    "status": "excluded",
+    "next_action": "None"
+  },
+  {
+    "capability": "verification",
+    "source": "preview",
+    "outcome": "Routing test passed; all pages served; browser verified baseline update, review state, TXT download, smaller-screen width and no runtime errors.",
+    "status": "verified",
+    "next_action": "None"
+  }
+]

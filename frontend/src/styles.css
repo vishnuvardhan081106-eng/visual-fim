@@ -1,0 +1,518 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+/*
+ * Design system definition.
+ *
+ * The @theme inline block maps CSS custom properties to Tailwind utility
+ * classes (e.g. --color-primary -> bg-primary, text-primary).
+ *
+ * The :root and .dark blocks define the actual color values using oklch.
+ * All colors MUST use oklch format.
+ *
+ * To add a new semantic color:
+ * 1. Add the variable to :root (light value) and .dark (dark value)
+ * 2. Register it in @theme inline as --color-<name>: var(--<name>)
+ */
+
+@theme inline {
+  --shadow-action: var(--action-shadow);
+  --shadow-shell: var(--shell-shadow);
+  --shadow-status: var(--status-shadow);
+  --font-sans: "DM Sans", sans-serif;
+  --font-display: "Instrument Serif", Georgia, serif;
+  --font-mono: "DM Mono", monospace;
+  --color-frame-13: var(--frame-13);
+  --color-frame-12: var(--frame-12);
+  --color-frame-11: var(--frame-11);
+  --color-frame-10: var(--frame-10);
+  --color-frame-9: var(--frame-9);
+  --color-frame-8: var(--frame-8);
+  --color-frame-7: var(--frame-7);
+  --color-frame-6: var(--frame-6);
+  --color-frame-5: var(--frame-5);
+  --color-frame-4: var(--frame-4);
+  --color-frame-3: var(--frame-3);
+  --color-frame-2: var(--frame-2);
+  --color-frame-1: var(--frame-1);
+  --color-surface-27: var(--surface-27);
+  --color-surface-26: var(--surface-26);
+  --color-surface-25: var(--surface-25);
+  --color-surface-24: var(--surface-24);
+  --color-surface-23: var(--surface-23);
+  --color-surface-22: var(--surface-22);
+  --color-surface-21: var(--surface-21);
+  --color-surface-20: var(--surface-20);
+  --color-surface-19: var(--surface-19);
+  --color-surface-18: var(--surface-18);
+  --color-surface-17: var(--surface-17);
+  --color-rose-16: var(--rose-16);
+  --color-surface-16: var(--surface-16);
+  --color-rose-15: var(--rose-15);
+  --color-surface-15: var(--surface-15);
+  --color-surface-14: var(--surface-14);
+  --color-surface-13: var(--surface-13);
+  --color-surface-12: var(--surface-12);
+  --color-rose-14: var(--rose-14);
+  --color-surface-11: var(--surface-11);
+  --color-surface-10: var(--surface-10);
+  --color-surface-9: var(--surface-9);
+  --color-surface-8: var(--surface-8);
+  --color-surface-7: var(--surface-7);
+  --color-rose-13: var(--rose-13);
+  --color-surface-6: var(--surface-6);
+  --color-surface-5: var(--surface-5);
+  --color-rose-12: var(--rose-12);
+  --color-surface-4: var(--surface-4);
+  --color-surface-3: var(--surface-3);
+  --color-surface-2: var(--surface-2);
+  --color-surface-1: var(--surface-1);
+  --color-blue-66: var(--blue-66);
+  --color-blue-65: var(--blue-65);
+  --color-blue-64: var(--blue-64);
+  --color-blue-63: var(--blue-63);
+  --color-mint-15: var(--mint-15);
+  --color-blue-62: var(--blue-62);
+  --color-rose-11: var(--rose-11);
+  --color-mint-14: var(--mint-14);
+  --color-blue-61: var(--blue-61);
+  --color-rose-10: var(--rose-10);
+  --color-blue-60: var(--blue-60);
+  --color-blue-59: var(--blue-59);
+  --color-blue-58: var(--blue-58);
+  --color-blue-57: var(--blue-57);
+  --color-mint-13: var(--mint-13);
+  --color-rose-9: var(--rose-9);
+  --color-rose-8: var(--rose-8);
+  --color-rose-7: var(--rose-7);
+  --color-rose-6: var(--rose-6);
+  --color-rose-5: var(--rose-5);
+  --color-rose-4: var(--rose-4);
+  --color-blue-56: var(--blue-56);
+  --color-blue-55: var(--blue-55);
+  --color-blue-54: var(--blue-54);
+  --color-rose-3: var(--rose-3);
+  --color-blue-53: var(--blue-53);
+  --color-blue-52: var(--blue-52);
+  --color-blue-51: var(--blue-51);
+  --color-blue-50: var(--blue-50);
+  --color-blue-49: var(--blue-49);
+  --color-rose-2: var(--rose-2);
+  --color-blue-48: var(--blue-48);
+  --color-blue-47: var(--blue-47);
+  --color-rose-1: var(--rose-1);
+  --color-mint-12: var(--mint-12);
+  --color-blue-46: var(--blue-46);
+  --color-blue-45: var(--blue-45);
+  --color-blue-44: var(--blue-44);
+  --color-blue-43: var(--blue-43);
+  --color-blue-42: var(--blue-42);
+  --color-blue-41: var(--blue-41);
+  --color-mint-11: var(--mint-11);
+  --color-blue-40: var(--blue-40);
+  --color-blue-39: var(--blue-39);
+  --color-blue-38: var(--blue-38);
+  --color-mint-10: var(--mint-10);
+  --color-mint-9: var(--mint-9);
+  --color-mint-8: var(--mint-8);
+  --color-blue-37: var(--blue-37);
+  --color-blue-36: var(--blue-36);
+  --color-blue-35: var(--blue-35);
+  --color-blue-34: var(--blue-34);
+  --color-blue-33: var(--blue-33);
+  --color-blue-32: var(--blue-32);
+  --color-blue-31: var(--blue-31);
+  --color-blue-30: var(--blue-30);
+  --color-mint-7: var(--mint-7);
+  --color-blue-29: var(--blue-29);
+  --color-blue-28: var(--blue-28);
+  --color-blue-27: var(--blue-27);
+  --color-blue-26: var(--blue-26);
+  --color-blue-25: var(--blue-25);
+  --color-blue-24: var(--blue-24);
+  --color-mint-6: var(--mint-6);
+  --color-blue-23: var(--blue-23);
+  --color-blue-22: var(--blue-22);
+  --color-blue-21: var(--blue-21);
+  --color-blue-20: var(--blue-20);
+  --color-blue-19: var(--blue-19);
+  --color-ink-9: var(--ink-9);
+  --color-blue-18: var(--blue-18);
+  --color-blue-17: var(--blue-17);
+  --color-blue-16: var(--blue-16);
+  --color-blue-15: var(--blue-15);
+  --color-ink-8: var(--ink-8);
+  --color-blue-14: var(--blue-14);
+  --color-ink-7: var(--ink-7);
+  --color-blue-13: var(--blue-13);
+  --color-blue-12: var(--blue-12);
+  --color-ink-6: var(--ink-6);
+  --color-blue-11: var(--blue-11);
+  --color-blue-10: var(--blue-10);
+  --color-blue-9: var(--blue-9);
+  --color-blue-8: var(--blue-8);
+  --color-mint-5: var(--mint-5);
+  --color-mint-4: var(--mint-4);
+  --color-blue-7: var(--blue-7);
+  --color-blue-6: var(--blue-6);
+  --color-blue-5: var(--blue-5);
+  --color-blue-4: var(--blue-4);
+  --color-mint-3: var(--mint-3);
+  --color-blue-3: var(--blue-3);
+  --color-ink-5: var(--ink-5);
+  --color-ink-4: var(--ink-4);
+  --color-ink-3: var(--ink-3);
+  --color-blue-2: var(--blue-2);
+  --color-mint-2: var(--mint-2);
+  --color-mint-1: var(--mint-1);
+  --color-blue-1: var(--blue-1);
+  --color-ink-2: var(--ink-2);
+  --color-ink-1: var(--ink-1);
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --radius-2xl: calc(var(--radius) + 8px);
+  --radius-3xl: calc(var(--radius) + 12px);
+  --radius-4xl: calc(var(--radius) + 16px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+}
+
+:root {
+  --ink-1: oklch(0.376915 0.035315 242.6194);
+  --ink-2: oklch(0.328754 0.047327 288.6004);
+  --blue-1: oklch(0.50548 0.072175 231.957);
+  --mint-1: oklch(0.511536 0.066033 174.6138);
+  --mint-2: oklch(0.512658 0.071033 168.0456);
+  --blue-2: oklch(0.483926 0.067079 247.9586);
+  --ink-3: oklch(0.361482 0.040066 298.3333);
+  --ink-4: oklch(0.421898 0.027241 238.3238);
+  --ink-5: oklch(0.371924 0.036523 299.8911);
+  --blue-3: oklch(0.545985 0.072231 235.9937);
+  --mint-3: oklch(0.529311 0.060092 168.1613);
+  --blue-4: oklch(0.556702 0.067875 230.5086);
+  --blue-5: oklch(0.577041 0.073433 233.0331);
+  --blue-6: oklch(0.573447 0.067688 230.3574);
+  --blue-7: oklch(0.57388 0.068596 231.3965);
+  --mint-4: oklch(0.562764 0.06684 165.7232);
+  --mint-5: oklch(0.580044 0.070533 168.8922);
+  --blue-8: oklch(0.571651 0.065569 231.7296);
+  --blue-9: oklch(0.574998 0.065525 231.7033);
+  --blue-10: oklch(0.595835 0.078192 237.2153);
+  --blue-11: oklch(0.513551 0.037947 234.8224);
+  --ink-6: oklch(0.492748 0.026174 233.8634);
+  --blue-12: oklch(0.600272 0.073455 237.299);
+  --blue-13: oklch(0.625926 0.075101 232.7094);
+  --ink-7: oklch(0.516628 0.029695 235.8722);
+  --blue-14: oklch(0.573218 0.054485 234.39);
+  --ink-8: oklch(0.513854 0.025937 233.8136);
+  --blue-15: oklch(0.536652 0.034812 228.781);
+  --blue-16: oklch(0.527059 0.026707 232.2883);
+  --blue-17: oklch(0.527808 0.025786 233.7834);
+  --blue-18: oklch(0.586878 0.052521 233.7194);
+  --ink-9: oklch(0.525849 0.024022 237.1399);
+  --blue-19: oklch(0.551783 0.030173 227.2073);
+  --blue-20: oklch(0.538972 0.02477 235.375);
+  --blue-21: oklch(0.600498 0.050571 233.021);
+  --blue-22: oklch(0.543564 0.024903 239.7776);
+  --blue-23: oklch(0.548207 0.024641 230.9107);
+  --mint-6: oklch(0.713014 0.091314 168.4606);
+  --blue-24: oklch(0.576366 0.023448 232.4368);
+  --blue-25: oklch(0.603131 0.033123 232.8288);
+  --blue-26: oklch(0.648938 0.051477 231.4839);
+  --blue-27: oklch(0.593686 0.024234 235.2853);
+  --blue-28: oklch(0.646784 0.047287 230.7346);
+  --blue-29: oklch(0.626677 0.04129 240.0192);
+  --mint-7: oklch(0.716951 0.081051 163.9114);
+  --blue-30: oklch(0.638134 0.038913 234.2161);
+  --blue-31: oklch(0.605714 0.024945 254.4727);
+  --blue-32: oklch(0.620185 0.02583 236.2498);
+  --blue-33: oklch(0.620934 0.024973 237.8982);
+  --blue-34: oklch(0.62726 0.02393 235.2398);
+  --blue-35: oklch(0.635755 0.025631 232.0997);
+  --blue-36: oklch(0.705085 0.056442 230.768);
+  --blue-37: oklch(0.634271 0.02485 237.8813);
+  --mint-8: oklch(0.74377 0.071036 171.0522);
+  --mint-9: oklch(0.641389 0.026477 166.6215);
+  --mint-10: oklch(0.752952 0.071564 170.1071);
+  --blue-38: oklch(0.646849 0.022844 232.3444);
+  --blue-39: oklch(0.650157 0.022818 232.3407);
+  --blue-40: oklch(0.653804 0.023703 235.2079);
+  --mint-11: oklch(0.77072 0.072565 173.0197);
+  --blue-41: oklch(0.658145 0.026723 242.545);
+  --blue-42: oklch(0.755111 0.070805 236.488);
+  --blue-43: oklch(0.6641 0.021814 234.0393);
+  --blue-44: oklch(0.67395 0.02174 234.0296);
+  --blue-45: oklch(0.677225 0.021715 234.0264);
+  --blue-46: oklch(0.680917 0.019903 232.6647);
+  --mint-12: oklch(0.786018 0.068649 169.3536);
+  --rose-1: oklch(0.473675 0.116739 6.5441);
+  --blue-47: oklch(0.696465 0.020705 230.8437);
+  --blue-48: oklch(0.710191 0.019709 232.6408);
+  --rose-2: oklch(0.573345 0.092087 75.0897);
+  --blue-49: oklch(0.716656 0.019667 232.6359);
+  --blue-50: oklch(0.727234 0.024863 231.9947);
+  --blue-51: oklch(0.71817 0.017912 236.803);
+  --blue-52: oklch(0.728377 0.022229 232.2647);
+  --blue-53: oklch(0.820386 0.059819 225.6663);
+  --rose-3: oklch(0.577251 0.099746 74.6285);
+  --blue-54: oklch(0.740356 0.01688 233.1164);
+  --blue-55: oklch(0.828885 0.047655 226.2346);
+  --blue-56: oklch(0.832289 0.046052 225.3577);
+  --rose-4: oklch(0.559833 0.111866 10.2223);
+  --rose-5: oklch(0.568429 0.108317 14.284);
+  --rose-6: oklch(0.57165 0.107413 10.2146);
+  --rose-7: oklch(0.623298 0.08719 62.1292);
+  --rose-8: oklch(0.588408 0.119141 12.5605);
+  --rose-9: oklch(0.681142 0.069218 359.6842);
+  --mint-13: oklch(0.882223 0.045027 161.6307);
+  --blue-57: oklch(0.899188 0.029653 218.2043);
+  --blue-58: oklch(0.916634 0.031867 230.2653);
+  --blue-59: oklch(0.899826 0.013706 226.5749);
+  --blue-60: oklch(0.91286 0.016483 221.0884);
+  --rose-10: oklch(0.722413 0.092983 13.6302);
+  --blue-61: oklch(0.939268 0.027619 229.1661);
+  --mint-14: oklch(0.936694 0.031403 160.201);
+  --rose-11: oklch(0.76295 0.070541 13.2272);
+  --blue-62: oklch(0.9201 0.01397 219.6263);
+  --mint-15: oklch(0.92847 0.020294 169.3157);
+  --blue-63: oklch(0.921129 0.01363 226.5692);
+  --blue-64: oklch(0.927929 0.012699 228.9329);
+  --blue-65: oklch(0.930371 0.011461 217.5465);
+  --blue-66: oklch(0.931111 0.010476 219.5927);
+  --surface-1: oklch(0.93745 0.01106 225.9856);
+  --surface-2: oklch(0.939442 0.011435 217.5455);
+  --surface-3: oklch(0.938357 0.007981 216.6258);
+  --surface-4: oklch(0.940921 0.009482 222.0598);
+  --rose-12: oklch(0.832086 0.096993 83.8692);
+  --surface-5: oklch(0.959343 0.019222 167.9326);
+  --surface-6: oklch(0.944682 0.008526 225.0843);
+  --rose-13: oklch(0.828441 0.057062 3.0955);
+  --surface-7: oklch(0.947409 0.007962 216.6253);
+  --surface-8: oklch(0.947697 0.008519 225.0838);
+  --surface-9: oklch(0.963065 0.0183 166.3812);
+  --surface-10: oklch(0.964847 0.017825 245.384);
+  --surface-11: oklch(0.965644 0.014393 224.4934);
+  --rose-14: oklch(0.866306 0.046437 4.6028);
+  --surface-12: oklch(0.964513 0.007575 241.6635);
+  --surface-13: oklch(0.970995 0.011557 162.0523);
+  --surface-14: oklch(0.973537 0.010959 225.9788);
+  --surface-15: oklch(0.975236 0.014016 162.481);
+  --rose-15: oklch(0.866387 0.046952 9.8315);
+  --surface-16: oklch(0.976245 0.012417 164.8062);
+  --rose-16: oklch(0.889917 0.076107 86.3107);
+  --surface-17: oklch(0.977715 0.008455 225.0798);
+  --surface-18: oklch(0.983117 0.003463 219.5323);
+  --surface-19: oklch(0.985636 0.005024 228.8167);
+  --surface-20: oklch(0.945102 0.01854 356.4351);
+  --surface-21: oklch(0.986953 0.006207 255.4742);
+  --surface-22: oklch(0.989651 0.005112 247.8755);
+  --surface-23: oklch(0.966944 0.016239 17.4379);
+  --surface-24: oklch(0.967496 0.016402 8.1625);
+  --surface-25: oklch(0.978581 0.020342 81.7829);
+  --surface-26: oklch(0.984524 0.007493 17.2841);
+  --surface-27: oklch(1 0 89.8756);
+  --frame-1: oklch(0.713014 0.091314 168.4606 / 0.13);
+  --frame-2: oklch(0.633396 0.044113 241.7881 / 0.16);
+  --frame-3: oklch(0.939166 0.041152 160.9007 / 0.82);
+  --frame-4: oklch(0.923413 0.036982 258.3711 / 0.9);
+  --frame-5: oklch(0.937407 0.035856 353.645 / 0.78);
+  --frame-6: oklch(1 0 89.8756 / 0.74);
+  --frame-7: oklch(0.447896 0.050592 250.0184 / 0.1);
+  --frame-8: oklch(0.49951 0.059714 244.2345 / 0.06);
+  --frame-9: oklch(0.595835 0.078192 237.2153 / 0.22);
+  --frame-10: oklch(0.576944 0.059161 247.2537 / 0.16);
+  --frame-11: oklch(0.576944 0.059161 247.2537 / 0.18);
+  --frame-12: oklch(0.576944 0.059161 247.2537 / 0.1);
+  --frame-13: oklch(0.543941 0.057687 262.8833 / 0.35);
+  --action-shadow: 0 12px 28px var(--frame-9);
+  --shell-shadow: 0 24px 70px var(--frame-7);
+  --status-shadow: 0 0 0 4px var(--frame-1);
+  --background: var(--surface-21);
+  --foreground: var(--ink-2);
+  --card: var(--frame-6);
+  --card-foreground: var(--ink-2);
+  --popover: var(--surface-27);
+  --popover-foreground: var(--ink-2);
+  --primary: var(--blue-10);
+  --primary-foreground: var(--surface-27);
+  --secondary: var(--surface-10);
+  --secondary-foreground: var(--blue-2);
+  --muted: var(--surface-12);
+  --muted-foreground: var(--blue-31);
+  --accent: var(--surface-5);
+  --accent-foreground: var(--mint-1);
+  --destructive: var(--rose-8);
+  --border: var(--frame-10);
+  --input: var(--frame-11);
+  --ring: var(--blue-42);
+  --radius: 1rem;
+}
+
+* {
+  border-color: var(--border);
+}
+
+html {
+  background: var(--background);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  color: var(--foreground);
+  background:
+    radial-gradient(circle at 10% 8%, var(--frame-4), transparent 24rem),
+    radial-gradient(circle at 87% 7%, var(--frame-5), transparent 27rem),
+    radial-gradient(circle at 50% 98%, var(--frame-3), transparent 31rem), var(--surface-21);
+  font-family: "DM Sans", sans-serif;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+button {
+  cursor: pointer;
+}
+
+::selection {
+  background: var(--blue-58);
+  color: var(--ink-2);
+}
+::-moz-selection {
+  background: var(--blue-58);
+  color: var(--ink-2);
+}
+
+.serif {
+  font-family: "Instrument Serif", Georgia, serif;
+}
+.mono {
+  font-family: "DM Mono", monospace;
+}
+.eyebrow {
+  font-size: 10px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  font-weight: 600;
+  color: var(--blue-29);
+}
+.editorial-card {
+  background: var(--card);
+  border: 1px solid var(--frame-2);
+  box-shadow: 0 18px 55px var(--frame-8);
+  backdrop-filter: blur(18px);
+}
+.corner-frame {
+  position: relative;
+}
+.corner-frame::before,
+.corner-frame::after {
+  content: "";
+  position: absolute;
+  width: 19px;
+  height: 19px;
+  pointer-events: none;
+}
+.corner-frame::before {
+  left: -1px;
+  top: -1px;
+  border-left: 1px solid var(--frame-13);
+  border-top: 1px solid var(--frame-13);
+}
+.corner-frame::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1px solid var(--frame-13);
+  border-bottom: 1px solid var(--frame-13);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .fim-navigation-overlay {
+    animation: fim-navigation-fade 250ms ease-out both;
+  }
+  .fim-navigation-drawer {
+    animation: fim-navigation-slide 250ms cubic-bezier(0.23, 0.32, 0.32, 1) both;
+  }
+  @keyframes fim-navigation-fade {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+  @keyframes fim-navigation-slide {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+  }
+  .enter {
+    animation: rise 500ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  .enter-delay {
+    animation: rise 650ms 80ms cubic-bezier(0.23, 1, 0.32, 1) both;
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(12px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
+
+* {
+  letter-spacing: 0;
+}
+.archive-button {
+  white-space: normal;
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--ring);
+  outline-offset: 3px;
+}
+@media (max-width: 640px) {
+  h1 {
+    overflow-wrap: anywhere;
+  }
+}

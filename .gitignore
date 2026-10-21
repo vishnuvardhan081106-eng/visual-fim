@@ -1,0 +1,22 @@
+# Secrets and local environments
+backend/.env
+backend/venv/
+frontend/.env
+frontend/node_modules/
+
+# Generated FIM data
+fim_store/clean_copies/
+fim_store/baselines/
+fim_store/reports/
+backend/*.db
+
+# Python / frontend build output
+__pycache__/
+*.py[cod]
+frontend/dist/
+frontend/.tanstack/
+frontend/.nitro/
+*.log
+.neon
+node_modules/
+.env.local
